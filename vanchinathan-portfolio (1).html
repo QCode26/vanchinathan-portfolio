@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanchinathan Murugesan — Director &amp; Cinematographer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep: #170c2e;         /* base background — deep indigo/purple */
+    --deep-2: #1f1240;       /* panel purple */
+    --deep-3: #271650;       /* lighter panel / hover */
+    --card: #f6f1e6;         /* warm ivory card (stat box) */
+    --card-dim: #cfc6b0;
+    --ink: #14081f;          /* text on ivory cards */
+    --cream: #ece6f6;        /* body text on purple */
+    --cream-dim: #a89bcf;    /* dim lavender text */
+    --cyan: #5fd7e0;         /* nav / links / icon frames */
+    --cyan-dim: #3a8f97;
+    --coral: #e8825a;        /* jacket-orange accent */
+    --coral-dim: #a85a3d;
+    --gold: #d7a94e;         /* number / stat gold */
+    --hair: rgba(236,230,246,0.12);
+    --serif: 'Fraunces', serif;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--deep);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--coral); color:var(--deep); }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  /* ---------- ambient background wash ---------- */
+  body::before{
+    content:''; position:fixed; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse 55% 45% at 85% 8%, rgba(95,215,224,0.10), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 8% 92%, rgba(232,130,90,0.10), transparent 60%),
+      var(--deep);
+  }
+
+  /* ---------- sprocket rail (signature motif) ---------- */
+  .rail{
+    position:fixed; top:0; bottom:0; width:18px; z-index:120; pointer-events:none;
+    display:flex; flex-direction:column; justify-content:space-evenly; align-items:center;
+  }
+  .rail.left{ left:0; } .rail.right{ right:0; }
+  .rail span{ width:7px; height:11px; border-radius:2px; background:rgba(236,230,246,0.14); }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 5vw; background:rgba(23,12,46,0.82); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hair);
+  }
+  .brand{ font-family:var(--serif); font-weight:600; font-size:1.15rem; letter-spacing:0.01em; color:var(--cream); }
+  nav.links{ display:flex; gap:36px; }
+  nav.links a{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--cyan); text-decoration:none; position:relative; padding-bottom:4px;
+  }
+  nav.links a.active::after, nav.links a:hover::after{
+    content:''; position:absolute; left:0; bottom:0; width:100%; height:1px; background:var(--coral);
+  }
+  .header-icons{ display:flex; gap:20px; align-items:center; }
+  .header-icons a{
+    width:34px; height:34px; border:1px solid var(--hair); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; color:var(--cream-dim);
+    text-decoration:none; font-size:14px; transition:border-color 0.3s, color 0.3s;
+  }
+  .header-icons a:hover{ border-color:var(--cyan); color:var(--cyan); }
+  .nav-toggle{ display:none; }
+
+  @media (max-width:900px){
+    nav.links{ display:none; }
+    .header-icons{ display:none; }
+  }
+
+  /* ---------- section shell ---------- */
+  section{ padding:110px 6vw; position:relative; }
+  .section-head{ margin-bottom:56px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--coral); margin-bottom:16px; display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{ content:''; width:26px; height:1px; background:var(--coral); }
+  .section-title{
+    font-family:var(--serif); font-size:clamp(1.9rem, 4vw, 3.1rem); font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .section-title em{ font-style:italic; color:var(--cyan); font-weight:400; }
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- hero / about ---------- */
+  .about{ padding-top:80px; }
+  .about-grid{ display:grid; grid-template-columns: 0.95fr 1.05fr; gap:70px; align-items:start; }
+  .photo-cluster{ display:grid; grid-template-columns: 1.15fr 1fr; gap:16px; }
+  .photo-cluster .portrait{ grid-row: span 2; border-radius:10px; overflow:hidden; aspect-ratio:3/4.1; }
+  .photo-cluster .cut{ border-radius:10px; overflow:hidden; aspect-ratio:16/10; position:relative; }
+  .photo-cluster img{ width:100%; height:100%; object-fit:cover; }
+  .photo-cluster .portrait, .photo-cluster .cut{ border:1px solid var(--hair); }
+
+  .about-copy .eyebrow{ margin-bottom:14px; }
+  h1.headline{
+    font-family:var(--serif); font-weight:700; font-size:clamp(2.1rem, 4.4vw, 3.4rem);
+    line-height:1.08; max-width:14ch; margin-bottom:26px;
+  }
+  h1.headline .underline-wrap{ position:relative; display:inline-block; }
+  h1.headline .underline-wrap::after{
+    content:''; position:absolute; left:0; right:0; bottom:2px; height:5px;
+    background:var(--cyan); z-index:-1; opacity:0.55; border-radius:2px;
+  }
+  .about-copy p{ font-size:1rem; color:var(--cream-dim); max-width:56ch; margin-bottom:18px; }
+  .about-copy p strong{ color:var(--cream); font-weight:500; }
+
+  /* stat pill row */
+  .stat-strip{
+    margin-top:44px; display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    background:var(--card); border-radius:14px; overflow:hidden;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,0.55);
+  }
+  .stat-strip .stat{ padding:26px 18px; text-align:center; }
+  .stat-strip .stat + .stat{ border-left:1px solid rgba(20,8,31,0.12); }
+  .stat-strip .num{ font-family:var(--serif); font-size:2rem; font-weight:600; color:var(--coral); }
+  .stat-strip .lbl{
+    margin-top:6px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--ink); opacity:0.72;
+  }
+
+  /* honours row under about */
+  .honours{ margin-top:70px; display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+  .honour .icon{
+    width:52px; height:52px; border:1px solid var(--cyan-dim); border-radius:10px;
+    display:flex; align-items:center; justify-content:center; color:var(--cyan); font-size:20px;
+    margin-bottom:18px;
+  }
+  .honour h4{ font-family:var(--serif); font-size:1.1rem; font-weight:600; margin-bottom:8px; }
+  .honour p{ font-size:0.9rem; color:var(--cream-dim); max-width:34ch; }
+
+  /* ---------- recognition (laurel cards) ---------- */
+  .laurels{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .laurel{
+    background:var(--deep-2); border:1px solid var(--hair); border-radius:14px;
+    padding:34px 30px; display:flex; flex-direction:column; gap:14px; position:relative;
+  }
+  .laurel::before{
+    content:''; position:absolute; top:0; left:24px; right:24px; height:3px;
+    background:linear-gradient(90deg,var(--cyan),var(--coral)); border-radius:0 0 4px 4px;
+  }
+  .laurel .mark{ font-family:var(--serif); font-style:italic; font-size:1.02rem; color:var(--gold); }
+  .laurel h3{ font-family:var(--serif); font-size:1.35rem; font-weight:600; }
+  .laurel p{ color:var(--cream-dim); font-size:0.92rem; }
+  .laurel .tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--cyan); margin-top:auto; padding-top:8px; border-top:1px solid var(--hair);
+  }
+
+  /* ---------- filmography list ---------- */
+  .film-list{ display:flex; flex-direction:column; }
+  .film-row{
+    display:grid; grid-template-columns: 70px 1fr auto; gap:28px; align-items:center;
+    padding:24px 18px; border-top:1px solid var(--hair); border-radius:8px;
+    transition:background 0.3s ease;
+  }
+  .film-list .film-row:last-child{ border-bottom:1px solid var(--hair); }
+  .film-row:hover{ background:var(--deep-3); }
+  .film-row .tc{ font-family:var(--mono); font-size:12px; color:var(--gold); }
+  .film-row .title-block h4{ font-family:var(--serif); font-size:1.3rem; font-weight:600; }
+  .film-row .title-block span{ font-size:0.86rem; color:var(--cream-dim); }
+  .film-row .badge{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--cream-dim); border:1px solid var(--hair); padding:6px 14px; border-radius:20px;
+    white-space:nowrap;
+  }
+  .film-row .badge.select{ color:var(--deep); background:var(--gold); border-color:var(--gold); }
+
+  /* ---------- documentaries ---------- */
+  .doc-strip{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .doc-card{
+    background:var(--deep-2); border:1px solid var(--hair); border-radius:14px;
+    padding:30px 26px; position:relative; overflow:hidden;
+  }
+  .doc-card .tc{ font-family:var(--mono); font-size:11px; color:var(--cyan); letter-spacing:0.08em; }
+  .doc-card h4{ font-family:var(--serif); font-size:1.4rem; font-weight:600; margin:12px 0 8px; }
+  .doc-card p{ font-size:0.9rem; color:var(--cream-dim); }
+  .doc-card .award{ margin-top:16px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.05em; color:var(--coral); }
+
+  /* ---------- brand marquee ---------- */
+  .marquee-wrap{ overflow:hidden; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:30px 0; }
+  .marquee{ display:flex; gap:64px; width:max-content; animation:scroll 32s linear infinite; }
+  .marquee span{ font-family:var(--serif); font-size:1.5rem; font-weight:500; color:var(--cream-dim); white-space:nowrap; }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- two column mini lists ---------- */
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:70px; }
+  .mini-list .mini-row{ padding:18px 0; border-top:1px solid var(--hair); display:flex; justify-content:space-between; gap:12px; }
+  .mini-list .mini-row:last-child{ border-bottom:1px solid var(--hair); }
+  .mini-row .t{ font-family:var(--serif); font-size:1.1rem; font-weight:500; }
+  .mini-row .d{ font-family:var(--mono); font-size:11px; color:var(--cream-dim); text-align:right; }
+
+  /* ---------- gallery ---------- */
+  .filmstrip{
+    display:flex; gap:18px; overflow-x:auto; padding-bottom:20px; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .filmstrip::-webkit-scrollbar{ height:6px; }
+  .filmstrip::-webkit-scrollbar-thumb{ background:var(--hair); border-radius:4px; }
+  .frame{
+    flex:0 0 auto; width:260px; height:340px; scroll-snap-align:start; border-radius:14px;
+    position:relative; border:1px solid var(--hair); overflow:hidden;
+    display:flex; align-items:flex-end; padding:20px;
+    background-size:cover; background-position:center;
+  }
+  .frame::before{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(10,4,20,0.88)); }
+  .frame span{ position:relative; font-family:var(--mono); font-size:11px; letter-spacing:0.05em; color:var(--cream); z-index:2; }
+  .frame::after{ content:attr(data-tc); position:absolute; top:14px; left:14px; font-family:var(--mono); font-size:10px; color:var(--gold); z-index:2; }
+
+  /* ---------- contact ---------- */
+  .contact{ text-align:left; background:var(--deep-2); border-radius:24px; margin:0 5vw 60px; padding:90px 6vw; }
+  .contact h2{ font-family:var(--serif); font-size:clamp(2.1rem,5.4vw,4rem); font-weight:700; max-width:16ch; margin-bottom:26px; }
+  .contact h2 em{ font-style:italic; color:var(--coral); }
+  .contact p.sub{ color:var(--cream-dim); max-width:44ch; font-size:1.02rem; }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:18px; margin-top:38px; }
+  .contact-links a{
+    font-family:var(--mono); font-size:13.5px; text-decoration:none; color:var(--deep);
+    background:var(--cyan); padding:14px 26px; border-radius:30px; font-weight:500;
+    transition:background 0.3s ease, transform 0.3s ease;
+  }
+  .contact-links a.alt{ background:transparent; color:var(--cream); border:1px solid var(--hair); }
+  .contact-links a:hover{ transform:translateY(-2px); }
+  .contact-links a:not(.alt):hover{ background:var(--coral); }
+
+  footer{
+    padding:36px 6vw 50px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:var(--mono); font-size:11px; color:var(--cream-dim); letter-spacing:0.04em;
+  }
+
+  @media (max-width:900px){
+    .about-grid, .two-col{ grid-template-columns:1fr; gap:44px; }
+    .laurels, .doc-strip, .honours{ grid-template-columns:1fr; }
+    .stat-strip{ grid-template-columns:1fr; }
+    .stat-strip .stat + .stat{ border-left:none; border-top:1px solid rgba(20,8,31,0.12); }
+    .film-row{ grid-template-columns:1fr; gap:8px; }
+    .film-row .badge{ justify-self:start; }
+    .contact{ margin:0 4vw 40px; padding:60px 6vw; }
+    .rail{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div class="rail left"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="rail right"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<header>
+  <div class="brand">Vanchinathan Murugesan</div>
+  <nav class="links">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About Me</a>
+    <a href="#films">Packages</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-icons">
+    <a href="mailto:vanchijackson@gmail.com" aria-label="Email">✉</a>
+    <a href="tel:+919894330099" aria-label="Call">☎</a>
+  </div>
+</header>
+
+<!-- ABOUT / HERO -->
+<section class="about" id="home">
+  <div class="about-grid" id="about">
+    <div class="photo-cluster reveal">
+      <div class="portrait">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80" alt="Vanchinathan Murugesan on location" />
+      </div>
+      <div class="cut">
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=500&q=80" alt="Cinema camera lens close-up" />
+      </div>
+      <div class="cut">
+        <img src="https://images.unsplash.com/photo-1517600685084-fef27260aec0?w=500&q=80" alt="Camera gimbal rig" />
+      </div>
+    </div>
+
+    <div class="about-copy reveal">
+      <div class="eyebrow">About Vanchinathan</div>
+      <h1 class="headline">Telling stories <span class="underline-wrap">frame</span> by frame</h1>
+      <p><strong>Vanchinathan Murugesan</strong> is a Director and Cinematographer with 13 years of experience across feature films, TV commercials, music videos and international documentaries.</p>
+      <p>Working predominantly in the Tamil film industry, his work spans seven languages and has reached international audiences — from festival screens in Norway and Zurich, to Sundance in the United States and the prestigious Indian Panorama selection at IFFI Goa 2025.</p>
+      <p>He brings a cinematographer's eye to everything he frames — whether directing actors on a feature film or shooting a global commercial.</p>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">13</div><div class="lbl">Years</div></div>
+        <div class="stat"><div class="num">7</div><div class="lbl">Languages</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">Int'l Festivals</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="honours reveal">
+    <div class="honour">
+      <div class="icon">🎬</div>
+      <h4>Indian Panorama — IFFI Goa 2025</h4>
+      <p>Bhaimon Da (Assamese, 2025) — officially selected at the 56th International Film Festival of India, one of Indian cinema's most prestigious honours.</p>
+    </div>
+    <div class="honour">
+      <div class="icon">🎞</div>
+      <h4>Sundance Film Festival</h4>
+      <p>Just Extension (USA) — directed &amp; produced by Riqua Hailes. Premiered at one of the world's most celebrated independent film festivals.</p>
+    </div>
+    <div class="honour">
+      <div class="icon">🏆</div>
+      <h4>Zurich &amp; Norwegian Film Festival Award</h4>
+      <p>Magnus (Norway) — directed by Benjamin Ree. Documentary won awards at both the Zurich International Film Festival and Norwegian International Film Festival.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section id="recognition">
+  <div class="section-head reveal"><div class="eyebrow">Laurels</div><h2 class="section-title">International <em>recognition</em></h2></div>
+  <div class="laurels reveal">
+    <div class="laurel">
+      <div class="mark">✦ Indian Panorama</div>
+      <h3>Bhaimon Da</h3>
+      <p>Assamese, 2025. Officially selected at the 56th International Film Festival of India — one of Indian cinema's most prestigious honours.</p>
+      <div class="tag">IFFI Goa 2025</div>
+    </div>
+    <div class="laurel">
+      <div class="mark">✦ Sundance Film Festival</div>
+      <h3>Just Extension</h3>
+      <p>USA. Directed and produced by Riqua Hailes. Premiered at one of the world's most celebrated independent film festivals.</p>
+      <div class="tag">Official premiere</div>
+    </div>
+    <div class="laurel">
+      <div class="mark">✦ Zurich &amp; Norwegian IFF</div>
+      <h3>Magnus</h3>
+      <p>Norway. Directed by Benjamin Ree. Winner at both the Zurich International Film Festival and Norwegian International Film Festival.</p>
+      <div class="tag">Award winner</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE FILMS -->
+<section id="films">
+  <div class="section-head reveal"><div class="eyebrow">Filmography</div><h2 class="section-title">Feature films <em>as DOP</em></h2></div>
+  <div class="film-list reveal">
+    <div class="film-row"><span class="tc">01 / 06</span><div class="title-block"><h4>Bhaimon Da</h4><span>Assamese · 2025 · Dir. Sasanka Samir · Zeal Creations · Bondip Sharma, Yasashree Bhuyan</span></div><span class="badge select">Indian Panorama · IFFI Goa</span></div>
+    <div class="film-row"><span class="tc">02 / 06</span><div class="title-block"><h4>Vallimayil</h4><span>Tamil · Dir. Suseenthiran · Nallusamy Pictures · Vijay Antony, Fatima, Sathyaraj</span></div><span class="badge">Feature</span></div>
+    <div class="film-row"><span class="tc">03 / 06</span><div class="title-block"><h4>Maargazhi Thingal</h4><span>Tamil · 2024 · Dir. Manoj K Bharathiraja · Vennila Productions</span></div><span class="badge">Feature</span></div>
+    <div class="film-row"><span class="tc">04 / 06</span><div class="title-block"><h4>Takkar</h4><span>Tamil &amp; Telugu · 2023 · Dir. Karthik G Krish · Siddharth, Abhimanyu Singh, Divyansha, Yogibabu</span></div><span class="badge">Feature</span></div>
+    <div class="film-row"><span class="tc">05 / 06</span><div class="title-block"><h4>Naan Sirithaal</h4><span>Tamil · 2020 · Dir. Raana · Hip Hop Aadhi, Iswarya Menon, K.S. Ravikumar</span></div><span class="badge">Feature</span></div>
+    <div class="film-row"><span class="tc">06 / 06</span><div class="title-block"><h4>Taaxiwaala</h4><span>Telugu · 2019 · Dir. Rahul Sankritiyan · Vijay Devarakonda, Priyanka Jawalkar</span></div><span class="badge">Feature</span></div>
+  </div>
+</section>
+
+<!-- DOCUMENTARIES -->
+<section id="docs">
+  <div class="section-head reveal"><div class="eyebrow">Non-fiction</div><h2 class="section-title">International <em>documentaries</em></h2></div>
+  <div class="doc-strip reveal">
+    <div class="doc-card"><span class="tc">DOP</span><h4>Magnus</h4><p>Norway · Dir. Benjamin Ree</p><div class="award">Award — Zurich &amp; Norwegian Int'l Film Festivals</div></div>
+    <div class="doc-card"><span class="tc">DOP</span><h4>MH 370 — The Lost Flight</h4><p>UK · Dir. Steve Webb · Vice Studios / SBS International</p><div class="award">Production</div></div>
+    <div class="doc-card"><span class="tc">DOP</span><h4>Just Extension</h4><p>USA · Dir. &amp; Prod. Riqua Hailes</p><div class="award">Premiered — Sundance Film Festival</div></div>
+  </div>
+</section>
+
+<!-- COMMERCIALS -->
+<section id="commercials" style="padding-top:80px; padding-bottom:80px;">
+  <div class="section-head reveal" style="margin-bottom:30px;"><div class="eyebrow">Clients</div><h2 class="section-title">TV commercials <em>&amp; corporate</em></h2></div>
+  <div class="marquee-wrap reveal">
+    <div class="marquee" id="marquee">
+      <span>GE Aerospace</span><span>Amazon</span><span>Skoda</span><span>Cadbury Eclairs</span><span>Meera Shampoo</span><span>Ambani Tiles</span><span>Meltin King Mobiles</span><span>Aaradhya Gold</span><span>Nature's Protect</span><span>Vijay TV</span><span>Dhiya Foundations</span>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC VIDEOS / OTT -->
+<section id="music-ott">
+  <div class="two-col">
+    <div>
+      <div class="section-head reveal"><div class="eyebrow">Music</div><h2 class="section-title">Music <em>videos</em></h2></div>
+      <div class="mini-list reveal">
+        <div class="mini-row"><span class="t">Dei</span><span class="d">Tamil · Dir./Choreo. Sathish Krishnan · Ritika Singh</span></div>
+        <div class="mini-row"><span class="t">Usure <em style="color:var(--cream-dim); font-style:normal;">(working title)</em></span><span class="d">Tamil · Dir. Abhijit Jain · Singers Dhee, Vaikom Vijaya Lakshmi</span></div>
+        <div class="mini-row"><span class="t">Reengari</span><span class="d">Tamil · Dir. Harish Durairaj</span></div>
+        <div class="mini-row"><span class="t">Strangers Love</span><span class="d">Hindi · Dir. Praveen Kumar</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-head reveal"><div class="eyebrow">Streaming</div><h2 class="section-title">OTT &amp; <em>direction</em></h2></div>
+      <div class="mini-list reveal">
+        <div class="mini-row"><span class="t">My Husband is Gangster</span><span class="d">Tamil · Dir. Lokesh Gurunath</span></div>
+        <div class="mini-row"><span class="t">Turkish March</span><span class="d">Tamil · Dir. Harish Durairaj</span></div>
+        <div class="mini-row"><span class="t">Sri Manakula Vinayagar Eng. College</span><span class="d">Director &amp; DOP · 2025</span></div>
+        <div class="mini-row"><span class="t">Dhuruvangal Padhinaaru</span><span class="d">Associate cinematographer · Tamil</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-head reveal"><div class="eyebrow">Behind the scenes</div><h2 class="section-title">Behind <em>the lens</em></h2></div>
+  <div class="filmstrip reveal">
+    <div class="frame" data-tc="A01" style="background:linear-gradient(160deg,#2b2050,#170c2e);"><span>With the ARRI — directing on set</span></div>
+    <div class="frame" data-tc="A02" style="background:linear-gradient(160deg,#3a2350,#170c2e);"><span>On location — large-scale production</span></div>
+    <div class="frame" data-tc="A03" style="background:linear-gradient(160deg,#1f3450,#170c2e);"><span>Blocking a scene with the cast</span></div>
+    <div class="frame" data-tc="A04" style="background:linear-gradient(160deg,#402a1f,#170c2e);"><span>Lighting setup, night exterior</span></div>
+    <div class="frame" data-tc="A05" style="background:linear-gradient(160deg,#2a2350,#170c2e);"><span>Reviewing playback with the director</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-bottom:20px;">
+  <div class="contact">
+    <div class="eyebrow reveal">Let's connect</div>
+    <h2 class="reveal">Let's work <em>together.</em></h2>
+    <p class="sub reveal">Available for feature films, commercials and documentaries — worldwide.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:vanchijackson@gmail.com">vanchijackson@gmail.com</a>
+      <a href="tel:+919894330099" class="alt">+91 98943 30099</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="year"></span> Vanchinathan Murugesan · Director &amp; Cinematographer · Chennai</span>
+  <span>SHOT ON LOCATION — TAMIL NADU, INDIA</span>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const marquee = document.getElementById('marquee');
+  marquee.innerHTML += marquee.innerHTML;
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
